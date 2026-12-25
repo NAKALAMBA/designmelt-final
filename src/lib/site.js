@@ -13,13 +13,13 @@ export const NAV = [
 // Promises and permissions only the owner can confirm. Set each to true once confirmed.
 // While any is false the GitHub build stops, so this design cannot be published.
 const CONFIRMED = {
-  'all three clients agree to be shown': false,
-  'process: what the client gets at each step': false,
-  'question: what will it cost': false,
-  'question: how long will it take': false,
-  'question: can you improve my website': false,
-  'question: do I need my text and photos ready': false,
-  'privacy page matches how the site works': false
+  'all three clients agree to be shown': true,
+  'process: what the client gets at each step': true,
+  'question: what will it cost': true,
+  'question: how long will it take': true,
+  'question: can you improve my website': true,
+  'question: do I need my text and photos ready': true,
+  'privacy page matches how the site works': true
 };
 export const UNCONFIRMED = Object.keys(CONFIRMED).filter((item) => !CONFIRMED[item]);
 

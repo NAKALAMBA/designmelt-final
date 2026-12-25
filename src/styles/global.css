@@ -35,7 +35,8 @@ section[data-world] { background: var(--bg); }
 h2 { font: 700 clamp(2.75rem, 7vw, 6rem) / 0.95 var(--font-head); letter-spacing: -0.05em; text-wrap: balance; }
 h2 em { font: italic 400 1.08em/0.86 var(--font-accent); letter-spacing: -0.03em; }
 .wrap { max-width: 1312px; margin-inline: auto; }
-.block { position: relative; padding: clamp(230px, 24vw, 330px) var(--gutter) clamp(90px, 10vw, 150px); overflow: clip; }
+/* Clipped at the sides only: a melt starts slightly above its section, so no hairline shows at the join. */
+.block { position: relative; padding: clamp(230px, 24vw, 330px) var(--gutter) clamp(90px, 10vw, 150px); overflow-x: clip; }
 
 /* Very light noise, on dark and orange areas only. */
 .grain::before {

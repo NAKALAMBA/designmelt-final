@@ -27,12 +27,12 @@ const { home = '', from = 'hot' } = Astro.props;
   <p class="giant" aria-hidden="true">DesignMelt</p>
   <div class="wrap legal">
     <p>© {new Date().getFullYear()} DesignMelt</p>
-    <a href="/privacy">Privacy</a>
+    <a href="/privacy/">Privacy</a>
   </div>
 </footer>
 
 <style>
-  .footer { position: relative; padding: 290px var(--gutter) 28px; background: var(--bg); overflow: clip; }
+  .footer { position: relative; padding: 290px var(--gutter) 28px; background: var(--bg); overflow-x: clip; }
   .wrap { position: relative; display: flex; flex-wrap: wrap; gap: 44px clamp(48px, 9vw, 140px); }
   .title { margin-bottom: 8px; font: 700 1.25rem/1.2 var(--font-head); letter-spacing: -0.03em; }
   nav a, div > a { display: flex; align-items: center; width: fit-content; min-height: 44px; text-decoration: none; overflow-wrap: anywhere; }
