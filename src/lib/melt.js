@@ -13,18 +13,20 @@ const round = (n) => Math.round(n * 10) / 10;
 
 // y is where the flat part ends; reach is how far the longest drip hangs below it.
 // sway lets each drip run at its own pace while the melt is moving.
-export function meltPath({ width, y, reach, edge, top = -20, sway = 0 }) {
+// blob gives it soft, uneven sides and top instead of straight ones.
+export function meltPath({ width, y, reach, edge, top = -20, sway = 0, blob = false }) {
   const total = edge.reduce((sum, [w]) => sum + w, 0);
   const unit = width / total;
   const radius = Math.max(...edge.map(([w]) => w)) * unit * 0.5;
   let x = 0;
-  let d = `M0 ${top}`;
 
   // Where a gap meets the drips beside it.
   const shoulder = (i) => {
     const gap = edge[i];
     return gap ? y + (gap[0] * unit) / 2 + gap[1] * reach * 0.25 : y + radius;
   };
+
+  let d = `M0 ${blob ? round(shoulder(1)) : top}`;
 
   edge.forEach(([w, length], i) => {
     const end = x + w * unit;
@@ -51,6 +53,16 @@ export function meltPath({ width, y, reach, edge, top = -20, sway = 0 }) {
     x = end;
   });
 
+  if (blob) {
+    // Points as fractions of the width and of y: up the right side, along the top, down the left.
+    const at = (px, py) => `${round(px * width)} ${round(py * y)}`;
+    return `${d}C${at(1.035, 0.74)} ${at(0.985, 0.6)} ${at(1.015, 0.38)}`
+      + `C${at(1.05, 0.08)} ${at(0.93, -0.06)} ${at(0.78, 0.01)}`
+      + `C${at(0.63, 0.08)} ${at(0.55, -0.09)} ${at(0.38, -0.03)}`
+      + `C${at(0.24, 0.02)} ${at(0.14, -0.08)} ${at(0.05, 0.06)}`
+      + `C${at(-0.045, 0.21)} ${at(0.02, 0.44)} ${at(-0.015, 0.63)}`
+      + `C${at(-0.035, 0.78)} 0 ${round(y * 0.86)} 0 ${round(shoulder(1))}Z`;
+  }
   return `${d}L${round(width)} ${top}Z`;
 }
 

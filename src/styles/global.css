@@ -14,7 +14,7 @@
 [data-world='dark'] { --bg: #1f1a17; --ink: #f6efe2; --accent: #ef6a3a; --on-accent: #1d140f; }
 [data-world='hot'] { --bg: #ef6a3a; --ink: #1d140f; --accent: #f6efe2; --on-accent: #1d140f; }
 [data-world='oryn'] { --bg: #0c367b; --ink: #ffffff; --accent: #f6efe2; --on-accent: #0c367b; }
-[data-world='colorsflare'] { --bg: #22305c; --ink: #ffffff; --accent: #e9dfcc; --on-accent: #22305c; }
+[data-world='colorsflare'] { --bg: #1f3160; --ink: #ffffff; --accent: #e9dfcc; --on-accent: #1f3160; }
 [data-world='after8'] { --bg: #0b0908; --ink: #f7efe3; --accent: #ffb95e; --on-accent: #0b0908; }
 
 *, *::before, *::after { box-sizing: border-box; }

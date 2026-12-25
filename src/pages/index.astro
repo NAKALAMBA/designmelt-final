@@ -13,11 +13,9 @@ import { PROJECTS } from '../lib/site.js';
   <Header />
   <main id="main">
     <Hero />
-    <WorkChapter
-      project={PROJECTS[0]} number={1} total={PROJECTS.length}
-      headline="A patisserie that tells stories"
-      line="A storytelling website where every collection of bakes has its own page and mood."
-    />
+    {PROJECTS.map((project, i) => (
+      <WorkChapter project={project} number={i + 1} total={PROJECTS.length} previous={PROJECTS[i - 1]?.id ?? 'light'} />
+    ))}
   </main>
   <script src="../scripts/home.js"></script>
 </Base>
