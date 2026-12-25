@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import WorkChapter from '../components/WorkChapter.astro';
+import { PROJECTS } from '../lib/site.js';
+---
+<Base
+  prototype
+  title="DesignMelt | Website Design & Data Analytics for Indian Businesses"
+  description="We design and build websites with a personality of their own, then show you what's working with clear analytics."
+>
+  <Header />
+  <main id="main">
+    <Hero />
+    <WorkChapter
+      project={PROJECTS[0]} number={1} total={PROJECTS.length}
+      headline="A patisserie that tells stories"
+      line="A storytelling website where every collection of bakes has its own page and mood."
+    />
+  </main>
+  <script src="../scripts/home.js"></script>
+</Base>

@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install
@@ -33,9 +33,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # Public values: both end up in the browser bundle. Never put a service_role key here.
-          VITE_SUPABASE_URL: https://jljzebkjpvwgmcwoypvs.supabase.co
-          VITE_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpsanplYmtqcHZ3Z21jd295cHZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzM0ODksImV4cCI6MjA5MTE0OTQ4OX0.CRjk_gfGNc9trp85FlX57C0EOXsIYpYupvxQpEnfTcY
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
           VITE_SUPABASE_TABLE: booking_requests
 
       - name: Upload artifact

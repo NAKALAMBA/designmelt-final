@@ -1,0 +1,40 @@
+---
+import '@fontsource-variable/space-grotesk/wght.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '../styles/global.css';
+import headFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import accentFont from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+
+const { title, description, prototype = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {prototype && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#f6efe2" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={headFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={accentFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Choose the motion layout before the first paint, so nothing shifts later.
+      // If the main script does not start, fall back to the still layout.
+      (function (root) {
+        root.classList.add('js');
+        if (!matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 540px)').matches) return;
+        root.classList.add('motion');
+        function still() { if (!root.dataset.ready) root.classList.remove('motion'); }
+        addEventListener('error', still, true);
+        addEventListener('load', function () { setTimeout(still, 3000); });
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

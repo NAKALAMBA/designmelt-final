@@ -1,0 +1,50 @@
+---
+import { BOOK_URL } from '../lib/site.js';
+// `copy` is a picture of the header in a client's colours. It is revealed by the melt,
+// then the real header takes over, so it stays out of the tab order.
+const { world = 'light', copy = false } = Astro.props;
+const tabindex = copy ? -1 : undefined;
+---
+<div class:list={['header', copy ? 'header-copy' : 'header-main']} data-world={world} role={copy ? undefined : 'banner'} aria-hidden={copy ? 'true' : undefined}>
+  <a class="brand" href="/" aria-label="DesignMelt home" tabindex={tabindex}>
+    <svg viewBox="17 16 33 32" width="30" height="29" aria-hidden="true">
+      <path d="M18 17h13.5c10.77 0 17.5 5.99 17.5 15s-6.73 15-17.5 15H18V17Zm13 23.5c6.8 0 10.8-3.28 10.8-8.5S37.8 23.5 31 23.5h-5.3v17H31Z" />
+    </svg>
+    DesignMelt
+  </a>
+  <a class="button header-book" href={BOOK_URL} tabindex={tabindex}>Book a free call</a>
+</div>
+
+<style>
+  .header {
+    position: absolute;
+    z-index: 20;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+    padding-inline: var(--gutter);
+    pointer-events: none;
+    transition: color var(--standard);
+  }
+  :global(html.js) .header-main { position: fixed; }
+  .header-main[data-world='light'] { background: var(--bg); }
+  /* Under the melt until it has passed, then above it again. */
+  :global(html.motion) .header-main { z-index: 1; transition: none; }
+  :global(html.motion) .header-main[data-over] { z-index: 20; }
+  .header-copy { display: none; }
+  :global(html.motion) .header-copy { display: flex; }
+  .header > * { pointer-events: auto; }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font: 700 1.25rem/1 var(--font-head);
+    letter-spacing: -0.04em;
+    text-decoration: none;
+  }
+  .brand path { fill: var(--orange); }
+  .header-book { min-height: 44px; padding-inline: 20px; font-size: 0.9375rem; }
+</style>
