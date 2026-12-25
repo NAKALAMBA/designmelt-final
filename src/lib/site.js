@@ -1,6 +1,18 @@
-// The prototype has no booking section yet, so its button opens WhatsApp.
-export const BOOK_URL =
-  "https://wa.me/918108811733?text=Hi%20DesignMelt%2C%20I%27d%20like%20to%20talk%20about%20my%20website";
+export const WHATSAPP_NUMBER = '918108811733';
+export const WHATSAPP_URL =
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi DesignMelt, I'd like to talk about my website")}`;
+export const EMAIL = 'designmelt1715@gmail.com';
+
+export const NAV = [
+  { href: '#work', label: 'Work' },
+  { href: '#services', label: 'Services' },
+  { href: '#process', label: 'Process' },
+  { href: '#about', label: 'About' }
+];
+
+// Set to true only when all three clients have agreed to be shown.
+// Until then the GitHub build stops, so this design cannot be published.
+export const CLIENT_PERMISSION_CONFIRMED = false;
 
 // `page` holds the sizes of each project's long page image.
 export const PROJECTS = [
@@ -11,15 +23,15 @@ export const PROJECTS = [
     page: { desktop: [1100, 3667], mobile: [520, 4533] }
   },
   {
-    id: 'colorsflare', name: 'Colorsflare', tag: 'Menswear', url: 'https://colorsflare.com/', host: 'colorsflare.com',
-    headline: 'Craft you can almost feel',
-    line: 'An online store that puts Kantha, appliqué and khadi craft before the product grid.',
-    page: { desktop: [1100, 3483], mobile: [520, 4227] }
-  },
-  {
     id: 'after8', name: 'After8', tag: 'Curated evenings', url: 'https://after8.in/', host: 'after8.in',
     headline: 'An evening that starts on the homepage',
     line: 'A dark, intimate site that takes guests from a personality quiz to a seat at the table.',
     page: { desktop: [1100, 2110], mobile: [520, 4320] }
+  },
+  {
+    id: 'colorsflare', name: 'Colorsflare', tag: 'Menswear', url: 'https://colorsflare.com/', host: 'colorsflare.com',
+    headline: 'Craft you can almost feel',
+    line: 'An online store that puts Kantha, appliqué and khadi craft before the product grid.',
+    page: { desktop: [1100, 3483], mobile: [520, 4227] }
   }
 ];

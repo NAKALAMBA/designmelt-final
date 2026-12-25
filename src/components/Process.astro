@@ -1,0 +1,80 @@
+---
+import MeltEdge from './MeltEdge.astro';
+import Placeholder from './Placeholder.astro';
+const steps = [
+  { name: 'Discover', text: 'We review your business, your offer and the people you want to attract, and agree what the website should get them to do.' },
+  { name: 'Design', text: 'We plan the pages, the order of information and the look, so visitors understand your offer quickly.' },
+  { name: 'Build', text: 'We develop the site, make it load fast, and set up tracking for clicks, forms and bookings.' },
+  { name: 'Improve', text: 'After launch, we study the data, find the weak points and refine the site based on evidence.' }
+];
+const curve = 'M120 0C120 70 200 70 200 140S40 350 40 420S200 630 200 700S40 910 40 980S120 1060 120 1120';
+const drop = 'M0 -24C4 -8 17 2 17 14A17 17 0 0 1 -17 14C-17 2 -4 -8 0 -24Z';
+---
+<section class="block process grain" id="process" data-world="dark" tabindex="-1" aria-labelledby="process-title">
+  <MeltEdge from="light" edge="a" />
+  <div class="wrap">
+    <h2 id="process-title"><span class="rise"><span>Follow the <em>drip</em></span></span></h2>
+    <p class="intro">Four steps, from the first call to after launch.</p>
+    <div class="track">
+      <svg class="curve" viewBox="0 0 240 1120" aria-hidden="true">
+        <path class="rail" d={curve} />
+        <path class="run" d={curve} />
+        <path class="drop" d={drop} transform="translate(120 1120)" />
+      </svg>
+      <div class="line" aria-hidden="true"><span></span><svg viewBox="-20 -26 40 60"><path d={drop} /></svg></div>
+      <ol>
+        {steps.map((step, i) => (
+          <li class="step lit">
+            <span class="number" aria-hidden="true">0{i + 1}</span>
+            <h3>{step.name}</h3>
+            <p>{step.text}</p>
+            <Placeholder>what the client receives, and how long it takes</Placeholder>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro { margin-top: 18px; font-size: 1.125rem; }
+  .track { position: relative; margin-top: clamp(40px, 6vw, 72px); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  .step { position: relative; padding: 0 0 52px 54px; }
+  .step:last-child { padding-bottom: 0; }
+  .number {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+    background: var(--bg);
+    font: 700 0.875rem/1 var(--font-head);
+    transition: background-color var(--standard), color var(--standard);
+  }
+  .lit .number { background: var(--orange); color: #1d140f; }
+  h3 { margin: 0; font: 700 clamp(1.75rem, 3.4vw, 3rem) / 1.1 var(--font-head); letter-spacing: -0.04em; }
+  .step p { margin: 10px 0 16px; max-width: 40ch; }
+
+  .curve { display: none; }
+  .line { position: absolute; left: 16px; top: 8px; bottom: 0; width: 4px; border-radius: 4px; background: #4a3f38; }
+  .line span { position: absolute; inset: 0; border-radius: 4px; background: var(--orange); transform-origin: top; transform: scaleY(var(--run, 1)); }
+  .line svg { position: absolute; left: -12px; top: calc(var(--run, 1) * 100% - 22px); width: 28px; fill: var(--orange); }
+
+  @media (min-width: 900px) {
+    .line { display: none; }
+    .curve { display: block; position: absolute; left: 50%; top: 0; width: 240px; height: 1120px; margin-left: -120px; overflow: visible; fill: none; stroke-width: 5; stroke-linecap: round; }
+    .rail { stroke: #4a3f38; }
+    .run { stroke: var(--orange); }
+    .drop { fill: var(--orange); }
+    .step { height: 280px; padding: 0; width: calc(50% - 170px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .step:nth-child(odd) { margin-left: auto; }
+    .number { top: 122px; }
+    .step:nth-child(odd) .number { left: -108px; }
+    .step:nth-child(even) .number { left: auto; right: -108px; }
+  }
+</style>

@@ -1,0 +1,132 @@
+---
+import MeltEdge from './MeltEdge.astro';
+import { EMAIL, WHATSAPP_NUMBER, WHATSAPP_URL } from '../lib/site.js';
+import { MOODS, SERVICES } from '../lib/services.js';
+const needs = [
+  ...SERVICES.map(({ value, id }) => ({ value, label: { build: 'A website', data: 'Analytics', both: 'Both' }[id] })),
+  { value: 'Not sure yet', label: 'Not sure yet' }
+];
+---
+<section class="block booking grain" id="book" data-world="hot" tabindex="-1" aria-labelledby="book-title">
+  <MeltEdge from="light" edge="a" />
+  <div class="wrap">
+    <div class="pitch">
+      <h2 id="book-title"><span class="rise"><span>Let's make something people <em>remember</em>.</span></span></h2>
+      <div class="direct">
+        <p>Prefer to talk now?</p>
+        <a class="button" href={WHATSAPP_URL} target="_blank" rel="noopener">Message us on WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      </div>
+    </div>
+
+    <div class="card" data-world="light">
+      <form id="booking" action={`https://wa.me/${WHATSAPP_NUMBER}`} method="get" target="_blank">
+        <div class="progress" hidden>
+          <svg viewBox="0 0 40 54" width="32" height="43" aria-hidden="true">
+            <defs><clipPath id="drop-shape"><path d="M20 2C24 18 37 26 37 36A17 16 0 0 1 3 36C3 26 16 18 20 2Z" /></clipPath></defs>
+            <rect class="level" y="0" width="40" height="54" clip-path="url(#drop-shape)" />
+            <path d="M20 2C24 18 37 26 37 36A17 16 0 0 1 3 36C3 26 16 18 20 2Z" fill="none" stroke="currentColor" stroke-width="2.5" />
+          </svg>
+          <p aria-live="polite"></p>
+        </div>
+
+        <fieldset data-step>
+          <legend tabindex="-1">What do you need?</legend>
+          <div class="choices">
+            {needs.map(({ value, label }) => <label><input type="radio" name="service" value={value} required /><span>{label}</span></label>)}
+          </div>
+        </fieldset>
+
+        <fieldset data-step>
+          <legend tabindex="-1">What should it feel like? <small>(optional)</small></legend>
+          <div class="chips">
+            {MOODS.map((mood) => <label><input type="radio" name="mood" value={mood} /><span>{mood}</span></label>)}
+          </div>
+        </fieldset>
+
+        <fieldset data-step>
+          <legend tabindex="-1">Where can we reach you?</legend>
+          <label class="field">Name<input name="name" type="text" autocomplete="name" maxlength="120" required /></label>
+          <label class="field">WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+91 98765 43210" required /></label>
+          <label class="field"><span>Anything we should know? <small>(optional)</small></span><textarea name="text" rows="3" maxlength="1000"></textarea></label>
+        </fieldset>
+
+        <p class="error" role="alert"></p>
+        <div class="moves">
+          <button class="back" type="button" hidden>Back</button>
+          <button class="button next" type="button" hidden>Next</button>
+          <button class="button send" type="submit">Continue on WhatsApp</button>
+        </div>
+        <p class="note">This opens WhatsApp with your answers filled in. We'll only use your details to reply to this enquiry.</p>
+        <noscript><p class="note">Your browser has JavaScript turned off, so please use the WhatsApp button or email us instead.</p></noscript>
+      </form>
+
+      <div class="done grain" data-world="dark" tabindex="-1" hidden>
+        <p class="done-title"></p>
+        <p>Your message is ready in WhatsApp. Press send there and it will reach us.</p>
+        <div class="moves">
+          <a class="button reopen" target="_blank" rel="noopener">Open WhatsApp again</a>
+          <button class="back edit" type="button">Change my answers</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap { display: grid; gap: 48px; }
+  .direct { display: grid; justify-items: start; gap: 8px; margin-top: 32px; }
+  .direct p { font-weight: 700; }
+  .direct .text-link { overflow-wrap: anywhere; }
+
+  .card { position: relative; border-radius: clamp(28px, 3.4vw, 44px); background: var(--bg); overflow: hidden; }
+  form { display: grid; gap: 24px; align-content: start; padding: clamp(24px, 3.4vw, 48px); }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  fieldset[hidden] { display: none; }
+  legend { padding: 0; margin-bottom: 18px; font: 700 clamp(1.625rem, 2.6vw, 2.25rem) / 1.1 var(--font-head); letter-spacing: -0.035em; }
+  /* Focused by script so screen readers announce the step; it is not a control. */
+  legend:focus { outline: none; }
+  small { font: 500 0.9375rem/1.4 var(--font-body); letter-spacing: 0; }
+
+  .progress { display: flex; align-items: center; gap: 14px; font-weight: 700; }
+  .progress[hidden] { display: none; }
+  .level { fill: var(--orange); transition: transform 600ms cubic-bezier(0.65, 0, 0.35, 1); }
+
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .choices label, .chips label { position: relative; }
+  .choices input, .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .choices span, .chips span { display: grid; border: 2px solid var(--ink); font-weight: 700; transition: background-color var(--quick), color var(--quick); }
+  .choices span { min-height: 92px; align-items: end; padding: 14px 16px; border-radius: 20px; font-size: 1.125rem; line-height: 1.2; }
+  .chips span { place-items: center; min-height: 48px; padding: 0 22px; border-radius: 99px; }
+  input:checked + span { background: var(--ink); color: var(--bg); }
+  input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+  @media (hover: hover) { .choices input:not(:checked):hover + span, .chips input:not(:checked):hover + span { background: #f2c572; } }
+
+  .field { display: grid; gap: 7px; font-weight: 700; }
+  .field + .field { margin-top: 16px; }
+  .field input, .field textarea { width: 100%; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 14px; background: #fffaf2; color: var(--ink); font: inherit; font-weight: 500; }
+  .field textarea { resize: vertical; }
+  .field input::placeholder { color: #6b5d52; opacity: 1; }
+  .field [aria-invalid='true'] { border-color: #a33322; }
+  .field :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  .error { color: #a33322; font-weight: 700; }
+  .error:empty { display: none; }
+  .moves { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .moves [hidden] { display: none; }
+  .moves .button { border: 0; cursor: pointer; }
+  .back { min-height: 48px; padding: 0 14px; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .note { font-size: 0.9375rem; }
+
+  .done { position: absolute; inset: 0; display: grid; align-content: center; gap: 18px; padding: clamp(24px, 3.4vw, 48px); background: var(--bg); }
+  .done[hidden] { display: none; }
+  .done:focus { outline: none; }
+  .done > * { position: relative; }
+  .done-title { font: 700 clamp(2rem, 4vw, 3.25rem) / 1 var(--font-head); letter-spacing: -0.045em; overflow-wrap: anywhere; }
+
+  @media (min-width: 900px) {
+    .wrap { grid-template-columns: 1.05fr 0.95fr; gap: 72px; align-items: start; }
+    :global(html.js) form { min-height: 560px; }
+  }
+</style>

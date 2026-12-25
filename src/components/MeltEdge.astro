@@ -1,0 +1,14 @@
+---
+import { EDGES, meltPath } from '../lib/melt.js';
+// The section above, dripping into this one.
+const { from, edge = 'a' } = Astro.props;
+---
+<svg class="edge" data-world={from} viewBox="0 0 1440 245" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <path d={meltPath({ width: 1440, y: 0, reach: 70, edge: EDGES[edge] })} data-edge={edge} />
+</svg>
+
+<style>
+  .edge { position: absolute; top: -1px; left: 0; width: 100%; height: 245px; overflow: visible; fill: var(--bg); }
+  /* Smaller drips on phones, so they stop above the heading. */
+  @media (max-width: 767px) { .edge { height: 175px; } }
+</style>

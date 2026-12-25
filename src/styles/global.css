@@ -32,6 +32,40 @@ section[data-world] { background: var(--bg); }
   html { scroll-behavior: smooth; }
 }
 
+h2 { font: 700 clamp(2.75rem, 7vw, 6rem) / 0.95 var(--font-head); letter-spacing: -0.05em; text-wrap: balance; }
+h2 em { font: italic 400 1.08em/0.86 var(--font-accent); letter-spacing: -0.03em; }
+.wrap { max-width: 1312px; margin-inline: auto; }
+.block { position: relative; padding: clamp(230px, 24vw, 330px) var(--gutter) clamp(90px, 10vw, 150px); overflow: clip; }
+
+/* Very light noise, on dark and orange areas only. */
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Section headlines slide up once. */
+.rise { display: block; overflow: clip; padding-block: 0.08em 0.22em; margin-block: -0.08em -0.22em; }
+.rise > span { display: block; }
+html.motion .rise:not(.risen) > span { transform: translateY(115%); }
+html.motion .rise > span { transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+.drips { list-style: none; margin: 0; padding: 0; }
+.drips li { position: relative; padding: 5px 0 5px 28px; font-weight: 600; }
+.drips li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 11px;
+  height: 16px;
+  background: currentColor;
+  clip-path: path('M5.5 0C6.5 4 11 7 11 10.6A5.5 5.4 0 0 1 0 10.6C0 7 4.5 4 5.5 0Z');
+}
+
 .skip {
   position: fixed;
   z-index: 30;

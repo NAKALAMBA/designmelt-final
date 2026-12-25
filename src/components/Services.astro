@@ -1,0 +1,105 @@
+---
+import MeltEdge from './MeltEdge.astro';
+import { SERVICES } from '../lib/services.js';
+
+// Dots that start scattered and settle into columns. An illustration, so no figures.
+const columns = [3, 4, 3, 5, 6, 8];
+const dots = columns.flatMap((count, c) => Array.from({ length: count }, (_, r) => {
+  const seed = (c * 7 + r * 13) % 17;
+  return { x: 62 + c * 55, y: 262 - r * 29, dx: ((seed * 53) % 190) - 95, dy: -(((seed * 31) % 150) + 10) + r * 22, last: c === columns.length - 1 };
+}));
+---
+<section class="block services" id="services" data-world="light" tabindex="-1" aria-labelledby="services-title">
+  <MeltEdge from="colorsflare" edge="b" />
+  <div class="wrap">
+    <h2 id="services-title"><span class="rise"><span>What we can do for <em>you</em></span></span></h2>
+    <div class="panels">
+      {SERVICES.map((service, i) => (
+        <article class={`panel panel-${service.id}`} style={`--i:${i}`} aria-labelledby={`service-${service.id}`}>
+          <div class="words">
+            {service.recommended && <p class="recommended">Recommended</p>}
+            <h3 id={`service-${service.id}`}>{service.title}</h3>
+            <p class="lead">{service.line}</p>
+            <ul class="drips">{service.points.map((point) => <li>{point}</li>)}</ul>
+            <a class="button" href="#book" data-service={service.value}>Book a call<span class="sr"> about {service.title.toLowerCase()}</span></a>
+          </div>
+
+          <div class="picture" data-picture aria-hidden="true">
+            {service.id !== 'data' && (
+              <svg class="page" viewBox="0 0 400 300">
+                <defs><clipPath id={`fill-${service.id}`}><path d="M0 0H400V300H0Z" data-fill /></clipPath></defs>
+                <g class="wire">
+                  <rect x="20" y="16" width="360" height="268" rx="14" />
+                  <path d="M20 50H380M40 33h50M270 33h90" />
+                  <rect x="40" y="72" width="170" height="20" rx="5" /><rect x="40" y="102" width="130" height="20" rx="5" />
+                  <rect x="40" y="140" width="86" height="26" rx="13" /><rect x="236" y="70" width="124" height="106" rx="10" />
+                  <rect x="40" y="198" width="98" height="66" rx="9" /><rect x="151" y="198" width="98" height="66" rx="9" /><rect x="262" y="198" width="98" height="66" rx="9" />
+                </g>
+                <g clip-path={`url(#fill-${service.id})`}>
+                  <rect x="20" y="16" width="360" height="268" rx="14" fill="#f6efe2" />
+                  <path d="M20 50V30a14 14 0 0 1 14-14H366a14 14 0 0 1 14 14V50Z" fill="#1d140f" />
+                  <circle cx="44" cy="33" r="6" fill="#ef6a3a" />
+                  <rect x="40" y="72" width="170" height="20" rx="5" fill="#1d140f" /><rect x="40" y="102" width="130" height="20" rx="5" fill="#1d140f" />
+                  <rect x="40" y="140" width="86" height="26" rx="13" fill="#ef6a3a" />
+                  <path d="M246 70h104q12 2 10 14v60q-3 18-10 14t-12 10-14 2-14-2-16 12-14-12-18 2-14-14V82q0-12 8-12Z" fill="#177f7a" />
+                  {service.id === 'build' && (
+                    <>
+                      <rect x="40" y="198" width="98" height="66" rx="9" fill="#f2c572" /><rect x="151" y="198" width="98" height="66" rx="9" fill="#ef6a3a" /><rect x="262" y="198" width="98" height="66" rx="9" fill="#0c367b" />
+                    </>
+                  )}
+                </g>
+              </svg>
+            )}
+            {service.id !== 'build' && (
+              <svg class="chart" viewBox="0 0 400 300">
+                {service.id === 'both' && <rect x="22" y="20" width="356" height="264" rx="22" fill="#1d140f" />}
+                {dots.map((d) => <circle cx={d.x} cy={d.y} r="11" class:list={{ last: d.last }} style={`--dx:${d.dx}px;--dy:${d.dy}px`} />)}
+              </svg>
+            )}
+            {service.id !== 'build' && <p class="caption">Illustration</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .panels { display: grid; gap: 20px; margin-top: clamp(36px, 5vw, 72px); }
+  .panel {
+    display: grid;
+    gap: 28px;
+    padding: clamp(26px, 4.4vw, 64px);
+    border-radius: clamp(28px, 4vw, 52px);
+    background: var(--panel);
+    color: var(--ink);
+  }
+  .panel-build { --panel: #f2c572; --ink: #1d140f; --bg: #f2c572; --accent: #1d140f; --on-accent: #f6efe2; }
+  .panel-data { --panel: #1f1a17; --ink: #f6efe2; --bg: #1f1a17; --accent: #ef6a3a; --on-accent: #1d140f; }
+  .panel-both { --panel: #ef6a3a; --ink: #1d140f; --bg: #ef6a3a; --accent: #1d140f; --on-accent: #f6efe2; }
+  h3 { margin: 0; font: 700 clamp(2rem, 4.2vw, 3.75rem) / 0.98 var(--font-head); letter-spacing: -0.045em; }
+  .recommended { display: inline-block; margin-bottom: 16px; padding: 6px 14px; border-radius: 99px; background: #1d140f; color: #f6efe2; font-size: 0.875rem; font-weight: 700; }
+  .lead { margin: 16px 0 14px; max-width: 34ch; font-size: 1.125rem; }
+  .button { margin-top: 26px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .picture { position: relative; align-self: center; }
+  .picture svg { width: 100%; height: auto; overflow: visible; }
+  .wire { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-dasharray: 7 6; }
+  .wire path { stroke-width: 2.5; }
+  .chart circle { fill: #f6efe2; transform: translate(calc(var(--dx) * var(--loose, 0)), calc(var(--dy) * var(--loose, 0))); }
+  .chart .last { fill: #ef6a3a; }
+  .caption { margin-top: 10px; font-size: 0.875rem; text-align: right; }
+  .panel-both .page { width: 78%; translate: calc(var(--loose, 0) * -12%) 0; }
+  .panel-both .chart { width: 56%; margin: -30% 0 0 auto; translate: calc(var(--loose, 0) * 24%) 0; }
+
+  @media (min-width: 900px) {
+    .panel { grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; min-height: 560px; }
+    .panel-data .words { order: 2; }
+  }
+  /* Each panel slides over the last, when the window has room for a whole one. */
+  @media (min-width: 900px) and (min-height: 720px) {
+    :global(html.motion) .panel { position: sticky; top: calc(84px + var(--i) * 16px); }
+    .panels { gap: 40px; }
+  }
+</style>

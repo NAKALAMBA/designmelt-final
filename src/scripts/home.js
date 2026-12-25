@@ -1,6 +1,9 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EDGES, meltPath, pourPath } from '../lib/melt.js';
+import { refreshHeader } from './header.js';
+import { startSections } from './sections.js';
+import './booking.js';
 
 gsap.registerPlugin(ScrollTrigger);
 // Keep real time on slow devices. By default GSAP slows its clock when frames are far apart.
@@ -9,7 +12,6 @@ gsap.ticker.lagSmoothing(0);
 const root = document.documentElement;
 const hero = document.querySelector('.hero');
 const stage = document.querySelector('.stage');
-const header = document.querySelector('.header-main');
 const chapters = [...document.querySelectorAll('.chapter')].map((el) => ({
   el,
   id: el.dataset.chapter,
@@ -21,15 +23,10 @@ const pause = stage.querySelector('.pause');
 const mm = gsap.matchMedia();
 root.dataset.ready = 'true';
 
-function setHeader(world, over) {
-  header.dataset.world = world;
-  header.toggleAttribute('data-over', over);
-}
-
 // Very short windows (a phone on its side) get the plain, unpinned layout.
 mm.add('(prefers-reduced-motion: no-preference) and (min-height: 540px)', () => {
   root.classList.add('motion');
-  const cleanups = [startStage(), startChapters(), growWord()];
+  const cleanups = [startStage(), startChapters(), growWord(), startSections()];
   return () => {
     cleanups.forEach((clean) => clean());
     root.classList.remove('motion');
@@ -37,21 +34,6 @@ mm.add('(prefers-reduced-motion: no-preference) and (min-height: 540px)', () => 
 });
 
 mm.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', startPointer);
-
-// Without the pour, the header still changes colour once the chapter scrolls under it.
-mm.add('(prefers-reduced-motion: reduce), (max-height: 539px)', () => {
-  const triggers = chapters.map(({ el }) => ScrollTrigger.create({
-    trigger: el,
-    start: 'top+=60 top',
-    end: () => ScrollTrigger.maxScroll(window) + 1,
-    onToggle: updateHeader
-  }));
-  function updateHeader() {
-    const top = triggers.findLastIndex((trigger) => trigger.isActive);
-    setHeader(chapters[top]?.id ?? 'light', top >= 0);
-  }
-  return () => { triggers.forEach((trigger) => trigger.kill()); setHeader('light', false); };
-});
 
 // The orange behind "melt." runs down once per visit. The word stays readable throughout.
 function growWord() {
@@ -221,15 +203,16 @@ function startChapters() {
     hero.style.top = `${Math.min(0, height - hero.offsetHeight)}px`;
   }
   measure();
+  chapters.forEach(({ layer }) => layer.setAttribute('data-pending', ''));
 
-  // While a melt is running, the header under it shows the old world and the copy inside it
-  // shows the new one. Afterwards the real header takes over on top.
-  function updateHeader() {
+  // The header takes a chapter's colours once the flat part of its melt has passed.
+  function updateChapters() {
     const top = chapters.findLastIndex(({ poured }) => poured > 0);
-    if (top < 0) setHeader('light', false);
-    else if (chapters[top].poured > 0.7) setHeader(chapters[top].id, true);
-    else setHeader(chapters[top - 1]?.id ?? 'light', false);
-    chapters.forEach(({ layer }, i) => layer.toggleAttribute('data-live', i === top && chapters[top].poured === 1));
+    chapters.forEach(({ layer, poured }, i) => {
+      layer.toggleAttribute('data-pending', poured < 0.62);
+      layer.toggleAttribute('data-live', i === top && poured === 1);
+    });
+    refreshHeader();
   }
 
   // A chapter is open from when its content has arrived until the next melt starts.
@@ -254,7 +237,7 @@ function startChapters() {
       if (state.p <= 0) layer.style.clipPath = '';
       else if (state.p >= 1) layer.style.clipPath = 'none';
       else layer.style.clipPath = `path('${pourPath({ width, height, progress: state.p, edge, reach: height * 0.34 })}')`;
-      updateHeader();
+      updateChapters();
       const isCovered = state.p > 0;
       if (i === 0 && stage.hasAttribute('data-covered') !== isCovered) {
         stage.toggleAttribute('data-covered', isCovered);
@@ -309,13 +292,14 @@ function startChapters() {
     chapters.forEach((chapter, i) => {
       chapter.layer.removeEventListener('focusin', onFocus[i]);
       chapter.layer.removeAttribute('data-live');
+      chapter.layer.removeAttribute('data-pending');
       chapter.layer.style.clipPath = '';
       chapter.poured = 0;
     });
     scenes.forEach((scene) => { scene.scrollTrigger?.kill(); scene.revert(); });
     stage.removeAttribute('data-covered');
     hero.style.position = hero.style.top = '';
-    setHeader('light', false);
+    refreshHeader();
   };
 }
 

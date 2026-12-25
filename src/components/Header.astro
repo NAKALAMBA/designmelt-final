@@ -1,50 +1,126 @@
 ---
-import { BOOK_URL } from '../lib/site.js';
-// `copy` is a picture of the header in a client's colours. It is revealed by the melt,
-// then the real header takes over, so it stays out of the tab order.
-const { world = 'light', copy = false } = Astro.props;
-const tabindex = copy ? -1 : undefined;
+import { NAV, WHATSAPP_URL } from '../lib/site.js';
+import Placeholder from './Placeholder.astro';
 ---
-<div class:list={['header', copy ? 'header-copy' : 'header-main']} data-world={world} role={copy ? undefined : 'banner'} aria-hidden={copy ? 'true' : undefined}>
-  <a class="brand" href="/" aria-label="DesignMelt home" tabindex={tabindex}>
-    <svg viewBox="17 16 33 32" width="30" height="29" aria-hidden="true">
-      <path d="M18 17h13.5c10.77 0 17.5 5.99 17.5 15s-6.73 15-17.5 15H18V17Zm13 23.5c6.8 0 10.8-3.28 10.8-8.5S37.8 23.5 31 23.5h-5.3v17H31Z" />
-    </svg>
-    DesignMelt
-  </a>
-  <a class="button header-book" href={BOOK_URL} tabindex={tabindex}>Book a free call</a>
-</div>
+<header class="header" data-world="light">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="DesignMelt, back to top">
+      <svg viewBox="17 16 33 32" width="30" height="29" aria-hidden="true">
+        <path d="M18 17h13.5c10.77 0 17.5 5.99 17.5 15s-6.73 15-17.5 15H18V17Zm13 23.5c6.8 0 10.8-3.28 10.8-8.5S37.8 23.5 31 23.5h-5.3v17H31Z" />
+      </svg>
+      <span>DesignMelt</span>
+    </a>
+    <nav aria-label="Main">
+      {NAV.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
+    <a class="button book" href="#book">Book a call</a>
+    <button class="menu-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open menu">
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<dialog class="menu grain" data-world="hot" aria-label="Menu">
+  <button class="menu-close" type="button" aria-label="Close menu"><span aria-hidden="true"></span></button>
+  <nav aria-label="Menu">
+    {NAV.map(({ href, label }) => <a href={href}>{label}</a>)}
+    <a href="#book">Book a call</a>
+  </nav>
+  <div class="menu-foot">
+    <a class="text-link" href={WHATSAPP_URL} target="_blank" rel="noopener">WhatsApp ↗</a>
+    <Placeholder>Instagram link</Placeholder>
+  </div>
+</dialog>
 
 <style>
-  .header {
-    position: absolute;
-    z-index: 20;
-    inset: 0 0 auto;
+  .header { position: absolute; z-index: 20; inset: 0 0 auto; padding: 8px calc(var(--gutter) - 14px); pointer-events: none; }
+  :global(html.js) .header { position: fixed; }
+  .bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    height: 76px;
-    padding-inline: var(--gutter);
-    pointer-events: none;
-    transition: color var(--standard);
+    gap: 10px;
+    height: 60px;
+    margin-inline: auto;
+    max-width: 100%;
+    padding: 0 8px 0 14px;
+    border: 1.5px solid transparent;
+    border-radius: 99px;
+    pointer-events: auto;
+    transition: max-width var(--standard), background-color var(--quick), border-color var(--quick), color var(--quick), translate var(--standard);
   }
-  :global(html.js) .header-main { position: fixed; }
-  .header-main[data-world='light'] { background: var(--bg); }
-  /* Under the melt until it has passed, then above it again. */
-  :global(html.motion) .header-main { z-index: 1; transition: none; }
-  :global(html.motion) .header-main[data-over] { z-index: 20; }
-  .header-copy { display: none; }
-  :global(html.motion) .header-copy { display: flex; }
-  .header > * { pointer-events: auto; }
+  .header[data-pill] .bar { max-width: 860px; background: var(--bg); border-color: color-mix(in srgb, var(--ink) 28%, transparent); }
+  :global(html.motion) .header[data-away]:not(:focus-within) .bar { translate: 0 -90px; }
+  @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+
   .brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
     min-height: 44px;
+    margin-right: auto;
     font: 700 1.25rem/1 var(--font-head);
     letter-spacing: -0.04em;
     text-decoration: none;
   }
   .brand path { fill: var(--orange); }
-  .header-book { min-height: 44px; padding-inline: 20px; font-size: 0.9375rem; }
+  .header[data-world='hot'] .brand path { fill: currentColor; }
+  nav a { text-decoration: none; }
+  .bar nav { display: none; }
+  .bar nav a { position: relative; padding: 12px 14px; font-weight: 600; }
+  .bar nav a::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - 5.5px);
+    top: calc(50% + 0.8em);
+    width: 11px;
+    height: 16px;
+    background: var(--accent);
+    clip-path: path('M5.5 0C6.5 4 11 7 11 10.6A5.5 5.4 0 0 1 0 10.6C0 7 4.5 4 5.5 0Z');
+    scale: 1 0;
+    transform-origin: top;
+    transition: scale var(--standard);
+  }
+  .bar nav a:hover::after, .bar nav a:focus-visible::after { scale: 1; }
+  .book { min-height: 44px; padding-inline: 18px; font-size: 0.9375rem; }
+
+  .menu-button, .menu-close {
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+  .menu-button span { width: 22px; height: 9px; border-block: 2.5px solid currentColor; }
+  :global(html.js) .menu-button { display: grid; }
+  @media (max-width: 359px) { .brand span { display: none; } }
+  @media (min-width: 900px) {
+    .bar nav { display: flex; }
+    :global(html.js) .menu-button { display: none; }
+  }
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 96px var(--gutter) 32px;
+    border: 0;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .menu[open] { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .menu::backdrop { background: none; }
+  .menu-close { display: grid; position: absolute; top: 17px; right: calc(var(--gutter) - 5px); }
+  .menu-close span { width: 24px; height: 24px; background: linear-gradient(currentColor, currentColor) center / 100% 2.5px no-repeat, linear-gradient(currentColor, currentColor) center / 2.5px 100% no-repeat; rotate: 45deg; }
+  .menu nav a { display: block; padding: 7px 0; font: 700 clamp(2.5rem, 13vw, 4.5rem) / 1 var(--font-head); letter-spacing: -0.05em; }
+  .menu-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 </style>

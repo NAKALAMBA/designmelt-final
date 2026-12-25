@@ -1,0 +1,42 @@
+---
+import MeltEdge from './MeltEdge.astro';
+import Placeholder from './Placeholder.astro';
+---
+<section class="block about" id="about" data-world="light" tabindex="-1" aria-labelledby="about-title">
+  <MeltEdge from="dark" edge="b" />
+  <div class="wrap">
+    <div class="portrait"><Placeholder>founder or team photo</Placeholder></div>
+    <div>
+      <h2 id="about-title"><span class="rise"><span>Who you'll <em>work with</em></span></span></h2>
+      <p class="lead">DesignMelt designs and builds websites, and sets up the analytics behind them, for businesses in India.</p>
+      <ul>
+        <li><Placeholder>founder's name, and who does the work</Placeholder></li>
+        <li><Placeholder>why you started DesignMelt</Placeholder></li>
+        <li><Placeholder>city, and what you're working on now</Placeholder></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap { display: grid; gap: 44px; align-items: center; }
+  .portrait {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    width: min(100%, 520px);
+    padding: 18%;
+    text-align: center;
+    background: #f2c572;
+    border-radius: 58% 42% 47% 53% / 46% 55% 45% 54%;
+  }
+  :global(html.motion) .portrait { animation: wobble 14s ease-in-out infinite alternate; }
+  @keyframes wobble {
+    50% { border-radius: 44% 56% 58% 42% / 55% 44% 56% 45%; }
+    100% { border-radius: 52% 48% 40% 60% / 42% 58% 42% 58%; }
+  }
+  h2 { font-size: clamp(2.75rem, 6vw, 5.25rem); }
+  .lead { margin-top: 24px; max-width: 36ch; font-size: 1.25rem; }
+  ul { display: grid; gap: 12px; justify-items: start; list-style: none; margin: 26px 0 0; padding: 0; }
+  @media (min-width: 900px) { .wrap { grid-template-columns: 0.85fr 1fr; gap: 90px; } }
+</style>
