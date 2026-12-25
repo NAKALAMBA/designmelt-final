@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import Footer from '../components/Footer.astro';
+import { EMAIL } from '../lib/site.js';
+// Update this page before adding analytics, cookies, Supabase or any other place answers go.
+---
+<Base title="Your privacy | DesignMelt" description="What the DesignMelt enquiry form asks for, where your answers go and how to have them deleted.">
+  <div class="page" data-world="light" id="top">
+    <Brand />
+    <main id="main">
+      <h1>Your privacy</h1>
+      <h2>What we collect</h2>
+      <p>Our enquiry form asks what you need, how you'd like your website to feel, your name, your WhatsApp number and anything else you choose to tell us.</p>
+      <h2>Where it goes</h2>
+      <p>The form opens WhatsApp with your answers written as a message. Nothing reaches us until you press send, and this website doesn't store your answers. WhatsApp handles the message under its own privacy policy.</p>
+      <h2>How we use it</h2>
+      <p>We use your details to reply to your enquiry.</p>
+      <h2>Your choices</h2>
+      <p>To ask what we hold about you, or to have it deleted, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    </main>
+  </div>
+  <Footer home="/" from="light" />
+</Base>
+
+<style>
+  .page { position: relative; padding: clamp(120px, 14vw, 190px) var(--gutter) clamp(80px, 9vw, 130px); background: var(--bg); }
+  main { max-width: 1312px; margin-inline: auto; }
+  h1 { font: 700 clamp(3rem, 8vw, 7rem) / 0.95 var(--font-head); letter-spacing: -0.055em; margin-bottom: clamp(20px, 3vw, 40px); }
+  h2 { margin-top: 36px; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.1; letter-spacing: -0.035em; }
+  p { margin-top: 10px; max-width: 62ch; font-size: 1.125rem; }
+  a { overflow-wrap: anywhere; }
+</style>

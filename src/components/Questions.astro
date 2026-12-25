@@ -1,0 +1,54 @@
+---
+// The first four are promises: the owner confirms them in src/lib/site.js.
+const questions = [
+  ['What will it cost?', "It depends on the number of pages and what they need to do. Tell us what you have in mind and we'll send a written quote before any work starts."],
+  ['How long will it take?', "That depends on the size of the site and how soon the words and photos are ready. We'll agree a date with you before we begin."],
+  ['I already have a website. Can you improve it?', "Yes. Send us the link and we'll tell you whether it needs a few fixes or a fresh start."],
+  ['Do I need my text and photos ready?', "No. Send what you have and we'll help you work out what's missing."],
+  ['What will the analytics tell me?', 'How many people visit, where they come from, which pages they use and what they do before they contact you.'],
+  ['What happens after I fill in the form?', "WhatsApp opens with your answers already written. Press send and your message reaches us. We'll reply there to arrange a call."]
+];
+---
+<section class="block questions" data-world="light" aria-labelledby="questions-title">
+  <div class="wrap">
+    <h2 id="questions-title"><span class="rise"><span>Good things to <em>ask</em></span></span></h2>
+    <div>
+      {questions.map(([question, answer], i) => (
+        <details open={i === 0}>
+          <summary>
+            {question}
+            <svg viewBox="-20 -26 40 60" width="20" height="30" aria-hidden="true"><path d="M0 -24C4 -8 17 2 17 14A17 17 0 0 1 -17 14C-17 2 -4 -8 0 -24Z" /></svg>
+          </summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Same cream as the section above, so no melt between them. */
+  .questions { padding-top: clamp(50px, 6vw, 90px); }
+  .wrap { display: grid; gap: 36px; }
+  h2 { font-size: clamp(2.75rem, 6vw, 5.25rem); }
+  details { border-bottom: 2px solid var(--ink); }
+  details:first-child { border-top: 2px solid var(--ink); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 64px;
+    padding: 16px 4px;
+    font: 700 clamp(1.25rem, 1.7vw, 1.5rem) / 1.2 var(--font-head);
+    letter-spacing: -0.025em;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  svg { flex: none; fill: var(--orange); stroke: var(--ink); stroke-width: 3; overflow: visible; }
+  details[open] svg { rotate: 180deg; }
+  p { padding: 0 48px 24px 4px; max-width: 58ch; font-size: 1.0625rem; }
+  @media (prefers-reduced-motion: no-preference) { svg { transition: rotate var(--standard); } }
+  @media (min-width: 900px) { .wrap { grid-template-columns: 0.8fr 1fr; gap: 90px; align-items: start; } }
+</style>

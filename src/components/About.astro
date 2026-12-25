@@ -1,34 +1,54 @@
 ---
 import MeltEdge from './MeltEdge.astro';
-import Placeholder from './Placeholder.astro';
+const drop = 'M0 -58C2 -20 19 -4 19 16A19 19 0 0 1 -19 16C-19 -4 -2 -20 0 -58Z';
+// Client colours: Oryn blue, After8 amber, Colorsflare indigo.
+const drops = [{ x: 62, y: 190, fill: '#0c367b' }, { x: 342, y: 150, fill: '#ffb95e' }, { x: 196, y: 58, fill: '#1f3160' }];
 ---
 <section class="block about" id="about" data-world="light" tabindex="-1" aria-labelledby="about-title">
   <MeltEdge from="dark" edge="b" />
   <div class="wrap">
-    <div class="portrait"><Placeholder>founder or team photo</Placeholder></div>
+    {/* .portrait is the mask. To use a photo, replace the svg with an <img>; the layout stays the same. */}
+    <div class="portrait">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        {drops.map(({ x, y, fill }, i) => (
+          <g transform={`translate(${x} 0)`}><path class="falling" d={drop} fill={fill} style={`--y:${y}px;animation-delay:${i * -4}s`} /></g>
+        ))}
+        <path fill="#0c367b" d="M-10 330C30 288 104 286 150 326S260 372 410 350V410H-10Z" />
+        <path fill="#ffb95e" d="M410 318C372 282 304 292 268 330S130 384 -10 360V410H410Z" />
+        <path fill="#1f3160" d="M-10 372C60 366 120 338 200 338S340 372 410 368V410H-10Z" />
+        <path class="letter" transform="translate(104 88) scale(6)" d="M1 1h13.5c10.77 0 17.5 5.99 17.5 15s-6.73 15-17.5 15H1V1Zm13 23.5c6.8 0 10.8-3.28 10.8-8.5S20.8 7.5 14 7.5H8.7v17H14Z" />
+      </svg>
+    </div>
     <div>
       <h2 id="about-title"><span class="rise"><span>Who you'll <em>work with</em></span></span></h2>
-      <p class="lead">DesignMelt designs and builds websites, and sets up the analytics behind them, for businesses in India.</p>
-      <ul>
-        <li><Placeholder>founder's name, and who does the work</Placeholder></li>
-        <li><Placeholder>why you started DesignMelt</Placeholder></li>
-        <li><Placeholder>city, and what you're working on now</Placeholder></li>
-      </ul>
+      <p class="lead">DesignMelt is a web design and analytics studio for businesses in India.</p>
+      <p class="body">
+        We care about two things: how a website makes people feel, and whether it brings you enquiries. Most of our
+        work sits where those meet. A patisserie, a supper table and a clothing label shouldn't look alike online,
+        so we begin with what makes each business itself.
+      </p>
+      {/* Waiting for the owner: founder's name and who does the work; why DesignMelt started; city and current work. */}
     </div>
   </div>
 </section>
 
 <style>
+  .about { padding-bottom: clamp(50px, 6vw, 90px); }
   .wrap { display: grid; gap: 44px; align-items: center; }
   .portrait {
-    display: grid;
-    place-items: center;
     aspect-ratio: 1;
     width: min(100%, 520px);
-    padding: 18%;
-    text-align: center;
-    background: #f2c572;
+    overflow: hidden;
+    background: var(--orange);
     border-radius: 58% 42% 47% 53% / 46% 55% 45% 54%;
+  }
+  .portrait > :global(*) { width: 100%; height: 100%; object-fit: cover; }
+  .letter { fill: #f6efe2; }
+  .falling { transform: translateY(var(--y)); }
+  :global(html.motion) .falling { animation: fall 12s cubic-bezier(0.5, 0, 0.7, 1) infinite; }
+  @keyframes fall {
+    from { transform: translateY(-40px); }
+    70%, to { transform: translateY(430px); }
   }
   :global(html.motion) .portrait { animation: wobble 14s ease-in-out infinite alternate; }
   @keyframes wobble {
@@ -36,7 +56,7 @@ import Placeholder from './Placeholder.astro';
     100% { border-radius: 52% 48% 40% 60% / 42% 58% 42% 58%; }
   }
   h2 { font-size: clamp(2.75rem, 6vw, 5.25rem); }
-  .lead { margin-top: 24px; max-width: 36ch; font-size: 1.25rem; }
-  ul { display: grid; gap: 12px; justify-items: start; list-style: none; margin: 26px 0 0; padding: 0; }
+  .lead { margin-top: 24px; max-width: 32ch; font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 600; line-height: 1.4; }
+  .body { margin-top: 18px; max-width: 54ch; font-size: 1.125rem; }
   @media (min-width: 900px) { .wrap { grid-template-columns: 0.85fr 1fr; gap: 90px; } }
 </style>

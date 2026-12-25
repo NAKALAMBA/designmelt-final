@@ -1,0 +1,17 @@
+---
+// The top of the small pages: just the way home.
+---
+<header>
+  <a href="/" aria-label="DesignMelt, home">
+    <svg viewBox="17 16 33 32" width="30" height="29" aria-hidden="true">
+      <path d="M18 17h13.5c10.77 0 17.5 5.99 17.5 15s-6.73 15-17.5 15H18V17Zm13 23.5c6.8 0 10.8-3.28 10.8-8.5S37.8 23.5 31 23.5h-5.3v17H31Z" />
+    </svg>
+    DesignMelt
+  </a>
+</header>
+
+<style>
+  header { position: absolute; z-index: 2; top: 17px; left: var(--gutter); }
+  a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 700 1.25rem/1 var(--font-head); letter-spacing: -0.04em; text-decoration: none; }
+  path { fill: var(--accent); }
+</style>

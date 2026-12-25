@@ -7,11 +7,16 @@ export function startSections() {
   const context = gsap.context(() => {
     startEdges();
     startHeadlines();
+    startStatement();
     startServices();
     startProcess();
   });
+  const stopWatching = watchQuestions();
   return () => {
     context.revert();
+    stopWatching();
+    document.querySelectorAll('.word').forEach((word) => word.classList.remove('faint'));
+    document.querySelector('.fall').removeAttribute('style');
     document.querySelectorAll('[data-picture]').forEach((picture) => picture.style.removeProperty('--loose'));
     document.querySelectorAll('[data-fill]').forEach((path) => path.setAttribute('d', 'M0 0H400V300H0Z'));
     document.querySelectorAll('.step').forEach((step) => step.classList.add('lit'));
@@ -42,6 +47,47 @@ function startHeadlines() {
   document.querySelectorAll('.rise').forEach((line) => {
     ScrollTrigger.create({ trigger: line, start: 'top 88%', once: true, onEnter: () => line.classList.add('risen') });
   });
+}
+
+// The words darken in reading order, and one drop falls from "feeling" to the next heading.
+function startStatement() {
+  const section = document.querySelector('.statement');
+  const words = [...section.querySelectorAll('.word')];
+  const from = section.querySelector('em');
+  const fall = section.querySelector('.fall');
+  let distance = 0;
+  let progress = 0;
+
+  function drawDrop(p) {
+    progress = p;
+    fall.style.transform = `translateY(${(p - 1) * distance}px) scale(${Math.min(1, p * 5)})`;
+  }
+  function measure() {
+    fall.style.transform = 'none';
+    const start = from.getBoundingClientRect();
+    fall.style.left = `${start.left + start.width / 2 - section.getBoundingClientRect().left}px`;
+    distance = fall.getBoundingClientRect().top - start.bottom + 14;
+    drawDrop(progress);
+  }
+  measure();
+
+  onProgress(section.querySelector('.says'), 'top 88%', 'center 58%', (p) => {
+    words.forEach((word, i) => word.classList.toggle('faint', i >= p * words.length));
+  });
+  onProgress(section.querySelector('.says'), 'center 55%', 'bottom 18%', drawDrop, { onRefresh: measure });
+}
+
+// Opening an answer moves everything below it, so the scroll positions need measuring again.
+function watchQuestions() {
+  const section = document.querySelector('.questions');
+  let height = section.offsetHeight;
+  const onToggle = () => {
+    if (section.offsetHeight === height) return;
+    height = section.offsetHeight;
+    ScrollTrigger.refresh();
+  };
+  section.addEventListener('toggle', onToggle, true);
+  return () => section.removeEventListener('toggle', onToggle, true);
 }
 
 function startServices() {

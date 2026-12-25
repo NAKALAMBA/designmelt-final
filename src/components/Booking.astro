@@ -2,9 +2,14 @@
 import MeltEdge from './MeltEdge.astro';
 import { EMAIL, WHATSAPP_NUMBER, WHATSAPP_URL } from '../lib/site.js';
 import { MOODS, SERVICES } from '../lib/services.js';
+const choices = {
+  build: { label: 'A website', hint: 'A new one, or a better one' },
+  data: { label: 'Analytics', hint: "See what's working" },
+  both: { label: 'Both', hint: 'The full melt' }
+};
 const needs = [
-  ...SERVICES.map(({ value, id }) => ({ value, label: { build: 'A website', data: 'Analytics', both: 'Both' }[id] })),
-  { value: 'Not sure yet', label: 'Not sure yet' }
+  ...SERVICES.map(({ value, id }) => ({ value, ...choices[id] })),
+  { value: 'Not sure yet', label: 'Not sure yet', hint: "We'll work it out together" }
 ];
 ---
 <section class="block booking grain" id="book" data-world="hot" tabindex="-1" aria-labelledby="book-title">
@@ -12,6 +17,7 @@ const needs = [
   <div class="wrap">
     <div class="pitch">
       <h2 id="book-title"><span class="rise"><span>Let's make something people <em>remember</em>.</span></span></h2>
+      <p class="sub">Three quick questions, then we'll carry on in WhatsApp.</p>
       <div class="direct">
         <p>Prefer to talk now?</p>
         <a class="button" href={WHATSAPP_URL} target="_blank" rel="noopener">Message us on WhatsApp <span aria-hidden="true">↗</span></a>
@@ -20,6 +26,7 @@ const needs = [
     </div>
 
     <div class="card" data-world="light">
+      <div class="pour" aria-hidden="true" hidden></div>
       <form id="booking" action={`https://wa.me/${WHATSAPP_NUMBER}`} method="get" target="_blank">
         <div class="progress" hidden>
           <svg viewBox="0 0 40 54" width="32" height="43" aria-hidden="true">
@@ -33,14 +40,22 @@ const needs = [
         <fieldset data-step>
           <legend tabindex="-1">What do you need?</legend>
           <div class="choices">
-            {needs.map(({ value, label }) => <label><input type="radio" name="service" value={value} required /><span>{label}</span></label>)}
+            {needs.map(({ value, label, hint }) => <label><input type="radio" name="service" value={value} required /><span>{label}<em>{hint}</em></span></label>)}
           </div>
         </fieldset>
 
         <fieldset data-step>
           <legend tabindex="-1">What should it feel like? <small>(optional)</small></legend>
           <div class="chips">
-            {MOODS.map((mood) => <label><input type="radio" name="mood" value={mood} /><span>{mood}</span></label>)}
+            {MOODS.map(({ name, bg, ring }) => (
+              <label>
+                <input type="radio" name="mood" value={name} />
+                <span>
+                  <svg viewBox="-20 -27 40 61" width="17" height="26" aria-hidden="true"><path d="M0 -24C4 -8 17 2 17 14A17 17 0 0 1 -17 14C-17 2 -4 -8 0 -24Z" fill={bg} stroke={ring ?? '#1d140f'} stroke-width="5" /></svg>
+                  {name}
+                </span>
+              </label>
+            ))}
           </div>
         </fieldset>
 
@@ -48,7 +63,7 @@ const needs = [
           <legend tabindex="-1">Where can we reach you?</legend>
           <label class="field">Name<input name="name" type="text" autocomplete="name" maxlength="120" required /></label>
           <label class="field">WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+91 98765 43210" required /></label>
-          <label class="field"><span>Anything we should know? <small>(optional)</small></span><textarea name="text" rows="3" maxlength="1000"></textarea></label>
+          <label class="field"><span>Tell us a little about your business <small>(optional)</small></span><textarea name="text" rows="3" maxlength="1000"></textarea></label>
         </fieldset>
 
         <p class="error" role="alert"></p>
@@ -75,12 +90,15 @@ const needs = [
 
 <style>
   .wrap { display: grid; gap: 48px; }
+  .sub { margin-top: 22px; max-width: 30ch; font-size: 1.25rem; }
   .direct { display: grid; justify-items: start; gap: 8px; margin-top: 32px; }
   .direct p { font-weight: 700; }
   .direct .text-link { overflow-wrap: anywhere; }
 
-  .card { position: relative; border-radius: clamp(28px, 3.4vw, 44px); background: var(--bg); overflow: hidden; }
-  form { display: grid; gap: 24px; align-content: start; padding: clamp(24px, 3.4vw, 48px); }
+  /* A chosen mood pours its colour over the card; booking.js then sets these variables. */
+  .card { --field: #fffaf2; --error: #a33322; position: relative; border-radius: clamp(28px, 3.4vw, 44px); background: var(--card, var(--bg)); overflow: hidden; transition: color 200ms; }
+  .pour { position: absolute; inset: 0; }
+  form { position: relative; display: grid; gap: 24px; align-content: start; padding: clamp(24px, 3.4vw, 48px); }
   fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   fieldset[hidden] { display: none; }
   legend { padding: 0; margin-bottom: 18px; font: 700 clamp(1.625rem, 2.6vw, 2.25rem) / 1.1 var(--font-head); letter-spacing: -0.035em; }
@@ -90,28 +108,29 @@ const needs = [
 
   .progress { display: flex; align-items: center; gap: 14px; font-weight: 700; }
   .progress[hidden] { display: none; }
-  .level { fill: var(--orange); transition: transform 600ms cubic-bezier(0.65, 0, 0.35, 1); }
+  .level { fill: var(--accent); transition: transform 600ms cubic-bezier(0.65, 0, 0.35, 1); }
 
   .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .chips { display: flex; flex-wrap: wrap; gap: 10px; }
   .choices label, .chips label { position: relative; }
   .choices input, .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .choices span, .chips span { display: grid; border: 2px solid var(--ink); font-weight: 700; transition: background-color var(--quick), color var(--quick); }
-  .choices span { min-height: 92px; align-items: end; padding: 14px 16px; border-radius: 20px; font-size: 1.125rem; line-height: 1.2; }
-  .chips span { place-items: center; min-height: 48px; padding: 0 22px; border-radius: 99px; }
+  .choices span { min-height: 96px; height: 100%; align-content: end; gap: 3px; padding: 14px 16px; border-radius: 20px; font-size: 1.125rem; line-height: 1.2; }
+  .choices em { font: italic 400 1.1875rem/1.1 var(--font-accent); }
+  .chips span { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 20px 0 15px; border-radius: 99px; }
   input:checked + span { background: var(--ink); color: var(--bg); }
   input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
-  @media (hover: hover) { .choices input:not(:checked):hover + span, .chips input:not(:checked):hover + span { background: #f2c572; } }
+  @media (hover: hover) { .choices input:not(:checked):hover + span, .chips input:not(:checked):hover + span { background: color-mix(in srgb, var(--ink) 14%, transparent); } }
 
   .field { display: grid; gap: 7px; font-weight: 700; }
   .field + .field { margin-top: 16px; }
-  .field input, .field textarea { width: 100%; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 14px; background: #fffaf2; color: var(--ink); font: inherit; font-weight: 500; }
+  .field input, .field textarea { width: 100%; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--field); color: var(--ink); font: inherit; font-weight: 500; }
   .field textarea { resize: vertical; }
-  .field input::placeholder { color: #6b5d52; opacity: 1; }
-  .field [aria-invalid='true'] { border-color: #a33322; }
+  .field input::placeholder { color: color-mix(in srgb, var(--ink) 68%, var(--field)); opacity: 1; }
+  .field [aria-invalid='true'] { border-color: var(--error); }
   .field :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-  .error { color: #a33322; font-weight: 700; }
+  .error { color: var(--error); font-weight: 700; }
   .error:empty { display: none; }
   .moves { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .moves [hidden] { display: none; }

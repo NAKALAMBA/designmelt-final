@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { enquiryLink, formatIndianMobile } from '../lib/enquiry.js';
 import { EDGES, pourPath } from '../lib/melt.js';
+import { MOODS } from '../lib/services.js';
 
 const form = document.querySelector('#booking');
 const steps = [...form.querySelectorAll('[data-step]')];
@@ -81,6 +82,49 @@ form.addEventListener('submit', (event) => {
   if (opened) opened.opener = null;
   else window.location.href = url;
 });
+
+// ---------- Mood: the card melts into the chosen colours ----------
+const card = document.querySelector('.card');
+const pour = card.querySelector('.pour');
+let mood = null;
+let melting = null;
+
+function wear({ bg, ink, accent, onAccent, field, error: errorColour }) {
+  Object.entries({ bg, ink, accent, 'on-accent': onAccent, field, error: errorColour })
+    .forEach(([key, value]) => card.style.setProperty(`--${key}`, value));
+}
+
+function setMood(next) {
+  if (next === mood) return;
+  // Picked again mid-melt: finish the last one at once and pour the latest.
+  melting?.progress(1).kill();
+  mood = next;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { wear(next); return; }
+
+  const { clientWidth: width, clientHeight: height } = card;
+  const state = { p: 0 };
+  let worn = false;
+  const draw = () => {
+    pour.style.clipPath = `path('${pourPath({ width, height, progress: state.p, edge: EDGES.d, reach: height * 0.3 })}')`;
+    // The words change colour once the melt is well under way.
+    if (!worn && state.p >= 0.4) { worn = true; wear(next); }
+  };
+  card.style.setProperty('--card', getComputedStyle(card).backgroundColor);
+  pour.style.background = next.bg;
+  draw();
+  pour.hidden = false;
+  melting = gsap.to(state, {
+    p: 1, duration: 0.7, ease: 'power2.inOut', onUpdate: draw,
+    onComplete: () => { pour.hidden = true; card.style.removeProperty('--card'); melting = null; }
+  });
+}
+
+form.addEventListener('change', ({ target }) => {
+  if (target.name === 'mood') setMood(MOODS.find(({ name }) => name === target.value));
+});
+// Some browsers keep the choice when the page is reloaded.
+const kept = MOODS.find(({ name }) => name === form.elements.namedItem('mood').value);
+if (kept) { mood = kept; wear(kept); }
 
 // We cannot see whether the message was sent, so say what is left to do.
 function showDone(name, url) {

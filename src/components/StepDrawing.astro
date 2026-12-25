@@ -1,0 +1,65 @@
+---
+// One line drawing per process step. The same page appears in the last three, so together
+// they show it being planned, built and improved.
+const { step } = Astro.props;
+---
+<svg class="drawing" viewBox="0 0 260 190" aria-hidden="true">
+  {step === 0 && (
+    <>
+      <path pathLength="1" d="M30 24H138a16 16 0 0 1 16 16V92a16 16 0 0 1-16 16H70L46 132V108H30A16 16 0 0 1 14 92V40A16 16 0 0 1 30 24Z" />
+      <path pathLength="1" d="M118 66H230a16 16 0 0 1 16 16V134a16 16 0 0 1-16 16H214V174L190 150H118a16 16 0 0 1-16-16V82a16 16 0 0 1 16-16Z" />
+      <path class="spot" d="M128 72C130 82 139 86 139 94A11 11 0 0 1 117 94C117 86 126 82 128 72Z" />
+    </>
+  )}
+  {step === 1 && (
+    <>
+      <path pathLength="1" d="M46 14H174a8 8 0 0 1 8 8V170a8 8 0 0 1-8 8H46a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8Z" />
+      <path pathLength="1" d="M38 36H182" /><path pathLength="1" d="M52 114H122M52 128H104" />
+      <path pathLength="1" d="M52 142H88V166H52ZM100 142H128V166H100Z" />
+      <path class="slot" d="M52 50H168V100H52Z" />
+      <path class="spot" d="M104 58 218 40 226 90 112 108Z" />
+      <path class="hand" d="M196 74l26 11-11 4-4 11Z" />
+    </>
+  )}
+  {step >= 2 && (
+    <>
+      <path pathLength="1" d="M22 14H150a8 8 0 0 1 8 8V170a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8Z" />
+      <path pathLength="1" d="M14 36H158" />
+      <path class="solid" d="M28 50H144V100H28Z" /><path pathLength="1" d="M28 114H98M28 128H80" />
+      <path class="solid" d="M28 142H64V166H28ZM76 142H104V166H76ZM116 142H144V166H116Z" />
+    </>
+  )}
+  {step === 2 && (
+    <>
+      <path pathLength="1" d="M190 62H232a10 10 0 0 1 10 10V168a10 10 0 0 1-10 10H190a10 10 0 0 1-10-10V72a10 10 0 0 1 10-10Z" />
+      <path class="solid" d="M190 76H232V106H190Z" /><path pathLength="1" d="M190 118H226M190 128H214" />
+      <path class="spot" d="M196 142H226a8 8 0 0 1 0 16H196a8 8 0 0 1 0-16Z" />
+    </>
+  )}
+  {step === 3 && (
+    <>
+      {[[180, 158], [196, 140], [212, 128], [228, 98]].map(([x, y]) => <circle class="solid" cx={x} cy={y} r="5.5" />)}
+      <circle class="spot" cx="246" cy="64" r="8" />
+    </>
+  )}
+</svg>
+
+<style>
+  .drawing { width: 140px; height: auto; margin-top: 22px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+  [pathLength] { stroke-dasharray: 1; transition: stroke-dashoffset 1s cubic-bezier(0.65, 0, 0.35, 1), opacity 200ms; }
+  .solid { fill: var(--ink); stroke: none; }
+  .slot { stroke-width: 2; stroke-dasharray: 6 5; }
+  .spot { fill: var(--orange); stroke: none; }
+  .hand { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+  .solid, .slot, .spot, .hand { transition: opacity 400ms 500ms, translate 700ms 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+  /* Not reached yet: undrawn. Steps start as "lit", so without motion the drawing is complete. */
+  :global(.step:not(.lit)) [pathLength] { stroke-dashoffset: 1; opacity: 0; }
+  :global(.step:not(.lit)) :is(.solid, .slot, .spot, .hand) { opacity: 0; }
+  :global(.step:not(.lit)) :is(.spot, .hand) { translate: 24px -14px; }
+
+  @media (min-width: 900px) {
+    .drawing { position: absolute; top: 50%; width: min(260px, 90%); margin: 0; translate: 0 -50%; }
+    :global(.step:nth-child(odd)) .drawing { right: calc(100% + 340px + (100% - min(260px, 90%)) / 2); }
+    :global(.step:nth-child(even)) .drawing { left: calc(100% + 340px + (100% - min(260px, 90%)) / 2); }
+  }
+</style>

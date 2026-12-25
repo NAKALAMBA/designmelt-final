@@ -4,6 +4,12 @@ import ChapterArt from './ChapterArt.astro';
 const { project, number, total, previous, flip = false } = Astro.props;
 const { desktop, mobile } = project.page;
 const stillEdge = meltPath({ width: 1440, y: 0, reach: 70, edge: [EDGES.a, EDGES.b, [...EDGES.a].reverse()][(number - 1) % 3] });
+// Candlelight, already glowing while After8's black is still pouring.
+const glows = [
+  { left: '58%', top: '-12%', size: '46vmax', delay: '0s' },
+  { left: '-14%', top: '22%', size: '44vmax', delay: '-1.7s' },
+  { left: '66%', top: '58%', size: '36vmax', delay: '-3.1s' }
+];
 const pad = (n) => String(n).padStart(2, '0');
 ---
 <section class:list={['chapter', { flip }]} data-chapter={project.id} aria-labelledby={`${project.id}-name`}>
@@ -11,6 +17,7 @@ const pad = (n) => String(n).padStart(2, '0');
   <div class="layer" data-world={project.id}>
     <svg class="still-edge" data-world={previous} viewBox="0 0 1440 245" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d={stillEdge} /></svg>
 
+    {project.id === 'after8' && <div class="dusk" aria-hidden="true">{glows.map((g) => <span class="glow" style={`left:${g.left};top:${g.top};width:${g.size};animation-delay:${g.delay}`}></span>)}</div>}
     <div class="art" aria-hidden="true"><ChapterArt id={project.id} /></div>
 
     <div class="content">
@@ -22,7 +29,8 @@ const pad = (n) => String(n).padStart(2, '0');
             <source media="(max-width: 767px)" srcset={`/work/${project.id}-page-mobile.webp`} width={mobile[0]} height={mobile[1]} />
             <img
               class="strip" src={`/work/${project.id}-page-desktop.webp`} width={desktop[0]} height={desktop[1]}
-              alt={`The ${project.name} home page, from its opening scene to its products`}
+              alt={project.alt}
+              data-end-desktop={project.end?.desktop} data-end-mobile={project.end?.mobile}
               loading="lazy" decoding="async"
             />
           </picture>
@@ -47,7 +55,22 @@ const pad = (n) => String(n).padStart(2, '0');
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   .still-edge { position: absolute; z-index: 1; top: 0; width: 100%; height: 245px; fill: var(--bg); }
-  .art { position: absolute; inset: 0; }
+  .art, .dusk { position: absolute; inset: 0; }
+  .glow {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 185 94 / 0.34), rgb(255 185 94 / 0.12) 45%, transparent);
+  }
+  /* Candles flicker only while their chapter is on screen. */
+  :global(html.motion [data-live]) .glow { animation: flicker 5s ease-in-out infinite; }
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    22% { opacity: 0.72; }
+    31% { opacity: 0.94; }
+    58% { opacity: 0.66; }
+    71% { opacity: 0.9; }
+  }
 
   .name-colorsflare { --size: 16.2vw; --size-small: 17vw; }
   .name-after8 { --size: 25vw; --size-small: 28vw; }
@@ -86,7 +109,7 @@ const pad = (n) => String(n).padStart(2, '0');
     font: 700 clamp(1.75rem, 2.9vw, 2.75rem) / 1.02 var(--font-head);
     letter-spacing: -0.04em;
   }
-  .line { margin: 12px 0 18px; max-width: 36ch; }
+  .line { margin: 12px 0 18px; max-width: 36ch; text-wrap: pretty; }
 
   @media (min-width: 768px) {
     .content { display: block; margin-top: 170px; padding: 0; min-height: max(100svh, 660px); }
@@ -112,6 +135,17 @@ const pad = (n) => String(n).padStart(2, '0');
     .flip .device { right: auto; left: var(--gutter); }
     .flip .copy { left: auto; right: var(--gutter); }
   }
+  /* The light falls away behind the words, so no guest crosses them. */
+  [data-world='after8'] .copy::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -26px -40px -30px;
+    background: var(--bg);
+    filter: blur(16px);
+  }
+  [data-world='after8'] .copy { isolation: isolate; }
+  @media (max-width: 767px) { [data-world='after8'] .copy { position: relative; } [data-world='after8'] .copy::before { top: 12px; } }
   [data-world='after8'] .device { box-shadow: 0 0 0 1.5px var(--accent); }
 
   /* Motion version: the layer stays put while its colour pours over the hero. */

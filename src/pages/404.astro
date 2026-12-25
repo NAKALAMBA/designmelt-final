@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import { EDGES, meltPath } from '../lib/melt.js';
+const pool = meltPath({ width: 300, y: 130, reach: 420, edge: EDGES.d, blob: true });
+---
+<Base title="Page not found | DesignMelt" description="The link may be old, or the address may have a typo.">
+  <main class="grain" id="main" data-world="hot">
+    <Brand />
+    <div class="help">
+      <p>The link may be old, or the address may have a typo.</p>
+      <a class="button" href="/">Back to the homepage</a>
+    </div>
+    <h1>This page has <em><svg viewBox="0 0 300 600" aria-hidden="true"><path d={pool} /></svg><span>melted.</span></em></h1>
+  </main>
+</Base>
+
+<style>
+  main { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 100vh; min-height: 100svh; padding: 120px var(--gutter) clamp(90px, 17vh, 190px); background: var(--bg); overflow: clip; }
+  .help { position: relative; z-index: 1; display: grid; justify-items: start; gap: 22px; }
+  .help p { max-width: 30ch; font-size: 1.25rem; }
+  h1 { font: 700 clamp(3.5rem, 13vw, 12rem) / 0.95 var(--font-head); letter-spacing: -0.055em; }
+  em { position: relative; display: inline-block; padding: 0 0.12em 0.06em; font: italic 400 1.08em/0.95 var(--font-accent); letter-spacing: -0.03em; color: #f6efe2; }
+  em span { position: relative; }
+  /* The ink under the word runs off the bottom of the page. */
+  em svg { position: absolute; left: -2%; top: 8%; width: 104%; height: auto; overflow: visible; fill: var(--ink); }
+</style>

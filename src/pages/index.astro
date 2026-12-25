@@ -3,17 +3,18 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import WorkChapter from '../components/WorkChapter.astro';
+import Statement from '../components/Statement.astro';
 import Services from '../components/Services.astro';
 import Process from '../components/Process.astro';
 import About from '../components/About.astro';
+import Questions from '../components/Questions.astro';
 import Booking from '../components/Booking.astro';
 import Footer from '../components/Footer.astro';
 import { PROJECTS } from '../lib/site.js';
 ---
 <Base
-  prototype
-  title="DesignMelt | Website Design & Data Analytics for Indian Businesses"
-  description="We design and build websites with a personality of their own, then show you what's working with clear analytics."
+  title="DesignMelt | Website Design & Analytics for Businesses in India"
+  description="We design and build websites with a personality of their own, then use clear analytics to show you what's working. See our work and book a call."
 >
   <Header />
   <main id="main">
@@ -26,9 +27,11 @@ import { PROJECTS } from '../lib/site.js';
         />
       ))}
     </div>
+    <Statement />
     <Services />
     <Process />
     <About />
+    <Questions />
     <Booking />
   </main>
   <Footer />

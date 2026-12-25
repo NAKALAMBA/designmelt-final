@@ -248,8 +248,10 @@ function startChapters() {
     // Worked out from the file's stated size, because the image loads only after the first scroll.
     function stripTravel() {
       const file = width < 768 ? strip.parentElement.querySelector('source') : strip;
-      const ratio = file.getAttribute('height') / file.getAttribute('width');
-      return screen.clientHeight - screen.clientWidth * ratio;
+      const scale = screen.clientWidth / file.getAttribute('width');
+      const bottom = screen.clientHeight - file.getAttribute('height') * scale;
+      const end = width < 768 ? strip.dataset.endMobile : strip.dataset.endDesktop;
+      return end ? Math.max(bottom, -end * scale) : bottom;
     }
 
     // One timeline, so however fast someone scrolls, the content waits for the colour.
@@ -268,7 +270,9 @@ function startChapters() {
       .fromTo(layer.querySelector('.device'), { y: () => height * 0.3 }, { y: 0, duration: 0.42, ease: 'power2.out' }, 1)
       .fromTo(layer.querySelector('.copy'), { y: 50 }, { y: 0, duration: 0.42, ease: 'power2.out' }, 1)
       .fromTo(layer, { '--undrawn': 1 }, { '--undrawn': 0, duration: 0.7 }, 1)
-      .to(strip, { y: stripTravel, duration: total - 1.5 }, 1.5);
+      // The page comes to rest a little before the next melt begins.
+      .to(strip, { y: stripTravel, duration: (total - 1.5) * 0.8 }, 1.5)
+      .to({}, { duration: (total - 1.5) * 0.2 });
   });
 
   const onFirstScroll = () => { root.dataset.scrolled = 'true'; };

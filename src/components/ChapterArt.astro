@@ -17,11 +17,6 @@ const seats = Array.from({ length: 8 }, (_, i) => {
     fill: ['#7a5426', '#5d554b', '#6b2c30'][i % 3]
   };
 });
-const glows = [
-  { left: '58%', top: '-12%', size: '46vmax', delay: '0s' },
-  { left: '-14%', top: '30%', size: '40vmax', delay: '-1.7s' },
-  { left: '70%', top: '58%', size: '34vmax', delay: '-3.1s' }
-];
 ---
 {id === 'oryn' && (
   <svg class="pattern">
@@ -43,14 +38,11 @@ const glows = [
 )}
 
 {id === 'after8' && (
-  <>
-    {glows.map((g) => <span class="glow" style={`left:${g.left};top:${g.top};width:${g.size};animation-delay:${g.delay}`}></span>)}
     <svg class="table" viewBox="0 0 200 200">
       <circle cx="100" cy="100" r="54" fill="#1b1512" />
       <circle cx="100" cy="100" r="44" fill="none" stroke="#3a2c20" stroke-width="0.8" />
       {seats.map((s) => <circle class="guest" cx={s.x} cy={s.y} r="10" fill={s.fill} style={`--dx:${s.dx}px;--dy:${s.dy}px`} />)}
     </svg>
-  </>
 )}
 
 <style>
@@ -77,23 +69,7 @@ const glows = [
   .run { stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 13 10; }
   .thread { stroke: #fff; stroke-width: 12; stroke-dasharray: 1; stroke-dashoffset: var(--undrawn, 0); }
 
-  .glow {
-    position: absolute;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(255 185 94 / 0.26), rgb(255 185 94 / 0.09) 45%, transparent);
-  }
   .table { left: 74%; top: 53%; width: min(112vh, 64vw); translate: -50% -50%; }
   .guest { transform: translate(calc(var(--dx) * var(--undrawn, 0)), calc(var(--dy) * var(--undrawn, 0))); }
   @media (max-width: 767px) { .table { left: 50%; top: 62%; width: 128vw; } }
-
-  /* Candles flicker only while their chapter is on screen. */
-  :global(html.motion [data-live]) .glow { animation: flicker 5s ease-in-out infinite; }
-  @keyframes flicker {
-    0%, 100% { opacity: 1; }
-    22% { opacity: 0.72; }
-    31% { opacity: 0.94; }
-    58% { opacity: 0.66; }
-    71% { opacity: 0.9; }
-  }
 </style>

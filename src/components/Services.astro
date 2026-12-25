@@ -1,5 +1,5 @@
 ---
-import MeltEdge from './MeltEdge.astro';
+import ThreePages from './ThreePages.astro';
 import { SERVICES } from '../lib/services.js';
 
 // Dots that start scattered and settle into columns. An illustration, so no figures.
@@ -10,9 +10,9 @@ const dots = columns.flatMap((count, c) => Array.from({ length: count }, (_, r) 
 }));
 ---
 <section class="block services" id="services" data-world="light" tabindex="-1" aria-labelledby="services-title">
-  <MeltEdge from="colorsflare" edge="b" />
   <div class="wrap">
     <h2 id="services-title"><span class="rise"><span>What we can do for <em>you</em></span></span></h2>
+    <p class="intro">Start with a website, start with the numbers, or bring us both.</p>
     <div class="panels">
       {SERVICES.map((service, i) => (
         <article class={`panel panel-${service.id}`} style={`--i:${i}`} aria-labelledby={`service-${service.id}`}>
@@ -21,11 +21,12 @@ const dots = columns.flatMap((count, c) => Array.from({ length: count }, (_, r) 
             <h3 id={`service-${service.id}`}>{service.title}</h3>
             <p class="lead">{service.line}</p>
             <ul class="drips">{service.points.map((point) => <li>{point}</li>)}</ul>
-            <a class="button" href="#book" data-service={service.value}>Book a call<span class="sr"> about {service.title.toLowerCase()}</span></a>
+            <a class="button" href="#book" data-service={service.value}>{service.button}</a>
           </div>
 
           <div class="picture" data-picture aria-hidden="true">
-            {service.id !== 'data' && (
+            {service.id === 'build' && <ThreePages />}
+            {service.id === 'both' && (
               <svg class="page" viewBox="0 0 400 300">
                 <defs><clipPath id={`fill-${service.id}`}><path d="M0 0H400V300H0Z" data-fill /></clipPath></defs>
                 <g class="wire">
@@ -42,11 +43,6 @@ const dots = columns.flatMap((count, c) => Array.from({ length: count }, (_, r) 
                   <rect x="40" y="72" width="170" height="20" rx="5" fill="#1d140f" /><rect x="40" y="102" width="130" height="20" rx="5" fill="#1d140f" />
                   <rect x="40" y="140" width="86" height="26" rx="13" fill="#ef6a3a" />
                   <path d="M246 70h104q12 2 10 14v60q-3 18-10 14t-12 10-14 2-14-2-16 12-14-12-18 2-14-14V82q0-12 8-12Z" fill="#177f7a" />
-                  {service.id === 'build' && (
-                    <>
-                      <rect x="40" y="198" width="98" height="66" rx="9" fill="#f2c572" /><rect x="151" y="198" width="98" height="66" rx="9" fill="#ef6a3a" /><rect x="262" y="198" width="98" height="66" rx="9" fill="#0c367b" />
-                    </>
-                  )}
                 </g>
               </svg>
             )}
@@ -65,6 +61,9 @@ const dots = columns.flatMap((count, c) => Array.from({ length: count }, (_, r) 
 </section>
 
 <style>
+  /* No melt above: this carries on from the statement. */
+  .services { padding-top: clamp(100px, 9vw, 130px); }
+  .intro { margin-top: 18px; font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
   .panels { display: grid; gap: 20px; margin-top: clamp(36px, 5vw, 72px); }
   .panel {
     display: grid;
@@ -77,11 +76,11 @@ const dots = columns.flatMap((count, c) => Array.from({ length: count }, (_, r) 
   .panel-build { --panel: #f2c572; --ink: #1d140f; --bg: #f2c572; --accent: #1d140f; --on-accent: #f6efe2; }
   .panel-data { --panel: #1f1a17; --ink: #f6efe2; --bg: #1f1a17; --accent: #ef6a3a; --on-accent: #1d140f; }
   .panel-both { --panel: #ef6a3a; --ink: #1d140f; --bg: #ef6a3a; --accent: #1d140f; --on-accent: #f6efe2; }
-  h3 { margin: 0; font: 700 clamp(2rem, 4.2vw, 3.75rem) / 0.98 var(--font-head); letter-spacing: -0.045em; }
+  h3 { margin: 0; font: 700 clamp(2.125rem, 4.2vw, 3.75rem) / 0.98 var(--font-head); letter-spacing: -0.045em; }
   .recommended { display: inline-block; margin-bottom: 16px; padding: 6px 14px; border-radius: 99px; background: #1d140f; color: #f6efe2; font-size: 0.875rem; font-weight: 700; }
-  .lead { margin: 16px 0 14px; max-width: 34ch; font-size: 1.125rem; }
+  .lead { margin: 16px 0 14px; max-width: 34ch; font-size: clamp(1.125rem, 1.45vw, 1.3125rem); line-height: 1.5; }
+  .panel .drips { font-size: clamp(1.0625rem, 1.25vw, 1.125rem); }
   .button { margin-top: 26px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   .picture { position: relative; align-self: center; }
   .picture svg { width: 100%; height: auto; overflow: visible; }

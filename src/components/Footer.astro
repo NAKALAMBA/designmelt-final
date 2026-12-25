@@ -1,32 +1,33 @@
 ---
 import MeltEdge from './MeltEdge.astro';
-import Placeholder from './Placeholder.astro';
 import { EMAIL, NAV, WHATSAPP_URL } from '../lib/site.js';
+// Other pages pass `home` so the section links lead back to the homepage.
+const { home = '', from = 'hot' } = Astro.props;
 ---
 <footer class="footer grain" data-world="dark">
-  <MeltEdge from="hot" edge="b" />
+  <MeltEdge from={from} edge="b" />
   <div class="wrap">
     <nav aria-label="Footer">
       <p class="title">Explore</p>
-      {NAV.map(({ href, label }) => <a href={href}>{label}</a>)}
-      <a href="#book">Book a call</a>
+      {NAV.map(({ href, label }) => <a href={home + href}>{label}</a>)}
+      <a href={`${home}#book`}>Book a call</a>
     </nav>
     <div>
       <p class="title">Contact</p>
       <a href={WHATSAPP_URL} target="_blank" rel="noopener">WhatsApp: +91 81088 11733</a>
       <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-      <p><Placeholder>Instagram link</Placeholder></p>
-      <p><Placeholder>city</Placeholder></p>
+      {/* Add the Instagram link and the city here once the owner sends them. */}
     </div>
     <a class="up" href="#top">
       <svg viewBox="-20 -26 40 60" width="26" aria-hidden="true"><path d="M0 -24C4 -8 17 2 17 14A17 17 0 0 1 -17 14C-17 2 -4 -8 0 -24Z" /></svg>
       Back to top
     </a>
   </div>
+  <p class="made">Made to be <em>remembered</em>.</p>
   <p class="giant" aria-hidden="true">DesignMelt</p>
   <div class="wrap legal">
     <p>© {new Date().getFullYear()} DesignMelt</p>
-    <Placeholder>privacy policy and terms pages</Placeholder>
+    <a href="/privacy">Privacy</a>
   </div>
 </footer>
 
@@ -40,6 +41,8 @@ import { EMAIL, NAV, WHATSAPP_URL } from '../lib/site.js';
   .up { align-self: flex-start; gap: 12px; font-weight: 700; }
   .up path { fill: var(--orange); }
   @media (min-width: 900px) { .up { margin-left: auto; } }
-  .giant { margin: clamp(48px, 7vw, 96px) 0 0 -0.05em; font: 700 min(17.6vw, 256px)/0.95 var(--font-head); letter-spacing: -0.06em; white-space: nowrap; }
+  .made { position: relative; margin-top: clamp(48px, 7vw, 96px); font: 700 clamp(1.625rem, 3vw, 2.75rem)/1.1 var(--font-head); letter-spacing: -0.04em; }
+  .made em { font: italic 400 1.1em/1 var(--font-accent); letter-spacing: -0.02em; }
+  .giant { margin: 14px 0 0 -0.05em; font: 700 min(17.6vw, 256px)/0.95 var(--font-head); letter-spacing: -0.06em; white-space: nowrap; }
   .legal { align-items: center; justify-content: space-between; gap: 14px; margin-top: 28px; }
 </style>

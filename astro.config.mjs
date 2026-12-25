@@ -1,14 +1,14 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
-import { CLIENT_PERMISSION_CONFIRMED } from './src/lib/site.js';
+import { UNCONFIRMED } from './src/lib/site.js';
 
 // Stops the GitHub build, and so the deploy, until the site is fit to publish.
 const launchCheck = {
   name: 'launch-check',
   hooks: {
     'astro:build:done': async ({ dir, logger }) => {
-      const problems = CLIENT_PERMISSION_CONFIRMED ? [] : ['client permission is not confirmed (src/lib/site.js)'];
+      const problems = UNCONFIRMED.length ? [`not confirmed in src/lib/site.js: ${UNCONFIRMED.join(', ')}`] : [];
       const root = fileURLToPath(dir);
       for (const file of await readdir(root, { recursive: true })) {
         if (!file.endsWith('.html')) continue;

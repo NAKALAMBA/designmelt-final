@@ -1,0 +1,33 @@
+---
+import MeltEdge from './MeltEdge.astro';
+// Each word is its own span so it can darken as the visitor scrolls; [text, italic part].
+const words = 'People decide how they feel about a business before they read a word. We design for that *feeling*, then measure what it does.'.split(' ');
+---
+<section class="block statement" data-world="light">
+  <MeltEdge from="colorsflare" edge="b" />
+  <div class="wrap">
+    <p class="says">{words.map((word, i) => {
+      const [, italic, rest] = word.match(/^\*(.+)\*(.*)$/) ?? [];
+      return <>{i > 0 && ' '}<span class="word">{italic ? <><em>{italic}</em>{rest}</> : word}</span></>;
+    })}</p>
+  </div>
+  <svg class="fall" viewBox="-20 -60 40 96" aria-hidden="true"><path d="M0 -58C2 -20 17 -4 17 14A17 17 0 0 1 -17 14C-17 -4 -2 -20 0 -58Z" /></svg>
+</section>
+
+<style>
+  /* The drop may leave the bottom of this section, on its way to the services heading. */
+  .statement { z-index: 1; overflow: visible; overflow-x: clip; padding-bottom: clamp(70px, 8vw, 120px); }
+  .says {
+    position: relative;
+    z-index: 1;
+    max-width: 29ch;
+    text-wrap: balance;
+    font: 700 clamp(2.125rem, 4.45vw, 4.25rem) / 1.08 var(--font-head);
+    letter-spacing: -0.045em;
+  }
+  em { font: italic 400 1.1em/0.9 var(--font-accent); letter-spacing: -0.02em; }
+  .word { transition: color var(--standard); }
+  /* Faint, yet still dark enough to read at this size. */
+  .word:global(.faint) { color: #8d8276; }
+  .fall { position: absolute; bottom: calc(-1 * clamp(66px, 6vw, 92px)); left: 34%; width: 34px; margin-left: -17px; transform-origin: top; fill: var(--orange); }
+</style>
