@@ -10,7 +10,7 @@
     />
     <meta
       name="keywords"
-      content="DesignMelt, website development India, data analytics, website building, business growth, Supabase lead booking"
+      content="DesignMelt, website development India, data analytics, website building, business growth"
     />
     <meta name="theme-color" content="#f6efe2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -59,10 +59,10 @@
           <div class="container hero-grid">
             <div class="hero-copy">
               <p class="eyebrow reveal">DesignMelt for Growing Indian brands</p>
-              <h2 class="reveal">
+              <h1 class="reveal">
                 Build a website that looks sharp
                 and turns data into decisions.
-              </h2>
+              </h1>
               <p class="hero-text reveal">
                 We build lightweight business websites and analytics setups that make it easier
                 to explain your offer, capture demand, understand visitor behaviour, and improve
@@ -294,17 +294,12 @@
         <section class="section scheduler" id="scheduler">
           <div class="container scheduler-grid">
             <div class="scheduler-copy reveal">
-              <p class="eyebrow">Meeting scheduler</p>
-              <h2>Capture booking requests directly in Supabase.</h2>
+              <p class="eyebrow">Book a call</p>
+              <h2>Tell us what you want to improve.</h2>
               <p>
-                Every booking request from this page can go into your Supabase table so your team
-                can review, qualify, and follow up from one place.
+                Share a few details and we'll suggest a practical next step for your website or
+                your data.
               </p>
-              <ul class="scheduler-list">
-                <li>Single source of truth for inbound meeting requests</li>
-                <li>Track service interest and preferred date in one row</li>
-                <li>Works without third-party booking popups</li>
-              </ul>
               <div class="scheduler-direct">
                 <div>
                   <span>WhatsApp</span>
@@ -317,39 +312,46 @@
               </div>
             </div>
             <form class="scheduler-card contact-form scheduler-form reveal" id="scheduler-form">
-              <p class="scheduler-kicker">Supabase booking intake</p>
               <h3>Discovery call request</h3>
               <label>
                 <span>Name</span>
-                <input name="name" type="text" placeholder="Rajesh Kumar" required />
+                <input name="name" type="text" autocomplete="name" maxlength="120" placeholder="Rajesh Kumar" required />
               </label>
               <label>
                 <span>WhatsApp number</span>
-                <input name="phone" type="tel" placeholder="+91 98765 43210" required />
-              </label>
-              <label>
-                <span>Email</span>
-                <input name="email" type="email" placeholder="you@business.com" required />
+                <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+91 98765 43210" required />
               </label>
               <label>
                 <span>Service interest</span>
                 <select name="service" required>
                   <option value="" selected disabled>Select a service</option>
-                  <option value="Website Development">Website Development</option>
-                  <option value="Data Analytics">Data Analytics</option>
-                  <option value="Website + Data Analytics">Website + Data Analytics</option>
+                  <option value="Website design and development">Website design and development</option>
+                  <option value="Data and analytics">Data and analytics</option>
+                  <option value="Website + analytics">Website + analytics</option>
+                  <option value="Not sure yet">Not sure yet</option>
                 </select>
               </label>
               <label>
-                <span>Preferred call date</span>
-                <input name="preferred_date" type="date" required />
+                <span>Email <small>(optional)</small></span>
+                <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@business.com" />
               </label>
               <label>
-                <span>Project brief</span>
-                <textarea name="message" rows="4" placeholder="What are you trying to improve right now?"></textarea>
+                <span>Preferred call date <small>(optional)</small></span>
+                <input name="preferred_date" type="date" />
               </label>
-              <button class="button button-primary" type="submit">Submit booking request</button>
-
+              <label>
+                <span>Project brief <small>(optional)</small></span>
+                <textarea name="message" rows="4" maxlength="4000" placeholder="What are you trying to improve right now?"></textarea>
+              </label>
+              <div class="form-trap" aria-hidden="true">
+                <label>
+                  Leave this field empty
+                  <input name="hp_check" type="text" tabindex="-1" autocomplete="off" />
+                </label>
+              </div>
+              <button class="button button-primary" type="submit">Request my call</button>
+              <p class="form-note" id="scheduler-status" role="status" aria-live="polite"></p>
+              <p class="form-note">We'll only use your details to reply to this enquiry.</p>
             </form>
           </div>
         </section>

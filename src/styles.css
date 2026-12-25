@@ -274,11 +274,17 @@ button {
   border-radius: 999px;
 }
 
+/* Overlays the page, so opening or closing it never shifts the scroll position. */
 .mobile-nav {
   display: none;
+  position: absolute;
+  inset: 100% 0 auto;
   flex-direction: column;
   gap: 18px;
-  padding: 0 16px 20px;
+  padding: 16px 16px 20px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow);
 }
 
 .mobile-nav.is-open {
@@ -314,8 +320,8 @@ button {
 }
 
 .hero-copy h1 {
-  font-size: clamp(2.9rem, 6.3vw, 5.4rem);
-  max-width: 9.5ch;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  max-width: 14ch;
 }
 
 .hero-copy h1 span {
@@ -699,16 +705,54 @@ button {
   border-color: rgba(239, 106, 58, 0.6);
 }
 
+.contact-form small {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.contact-form [aria-invalid='true'] {
+  border-color: #a33322;
+}
+
+.contact-form .field-error,
 .scheduler-form .form-note {
-  margin-top: 4px;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
-.scheduler-form .form-note.is-success {
-  color: #136c4a;
-}
-
+.contact-form .field-error,
 .scheduler-form .form-note.is-error {
   color: #a33322;
+}
+
+.contact-form .field-error {
+  margin-top: -8px;
+}
+
+.form-note:empty {
+  display: none;
+}
+
+.form-note a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.form-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.scheduler-success:focus {
+  outline: none;
+}
+
+.scheduler-success p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.125rem;
 }
 
 .scheduler-form button[disabled] {
@@ -780,10 +824,6 @@ button {
 
   .topbar-inner {
     min-height: 74px;
-  }
-
-  .hero-copy h1 {
-    font-size: clamp(2.5rem, 14vw, 4rem);
   }
 
   .hero-panel {
